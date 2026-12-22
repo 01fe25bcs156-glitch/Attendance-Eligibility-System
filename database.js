@@ -9,7 +9,11 @@ var con = mysql.createConnection({
     port: Number(process.env.MYSQLPORT || 3306),
     user: process.env.MYSQLUSER || "root",
     password: process.env.MYSQLPASSWORD,
-    database: process.env.MYSQLDATABASE || "AttendanceDB"
+    database: process.env.MYSQLDATABASE || "AttendanceDB",
+
+    ssl: process.env.RAILWAY_ENVIRONMENT
+        ? { rejectUnauthorized: true }
+        : undefined
 });
 
 // CONNECT TO MYSQL

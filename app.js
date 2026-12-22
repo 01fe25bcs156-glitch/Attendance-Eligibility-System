@@ -20,8 +20,14 @@ var con = mysql.createPool({
     user: process.env.MYSQLUSER || 'root',
     password: process.env.MYSQLPASSWORD,
     database: process.env.MYSQLDATABASE || 'AttendanceDB',
+
+    ssl: process.env.RAILWAY_ENVIRONMENT
+        ? { rejectUnauthorized: true }
+        : undefined,
+
     waitForConnections: true,
-    connectionLimit: 10
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
 con.query('SELECT 1', function(err) {

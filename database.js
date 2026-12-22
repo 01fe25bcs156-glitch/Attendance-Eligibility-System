@@ -1,4 +1,7 @@
 
+const fs = require('fs');
+const path = require('path');
+
 require('dotenv').config();
 
 var mysql = require('mysql2');
@@ -11,9 +14,12 @@ var con = mysql.createConnection({
     password: process.env.MYSQLPASSWORD,
     database: process.env.MYSQLDATABASE || "AttendanceDB",
 
-    ssl: process.env.RAILWAY_ENVIRONMENT
-        ? { rejectUnauthorized: true }
-        : undefined
+   ssl: process.env.RAILWAY_ENVIRONMENT
+    ? {
+        ca: fs.readFileSync(path.join(__dirname, 'ca.pem')),
+        rejectUnauthorized: true
+      }
+    : undefined,
 });
 
 // CONNECT TO MYSQL

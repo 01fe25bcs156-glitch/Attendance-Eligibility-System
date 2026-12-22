@@ -22,8 +22,11 @@ var con = mysql.createPool({
     database: process.env.MYSQLDATABASE || 'AttendanceDB',
 
     ssl: process.env.RAILWAY_ENVIRONMENT
-        ? { rejectUnauthorized: true }
-        : undefined,
+    ? {
+        ca: fs.readFileSync(path.join(__dirname, 'ca.pem')),
+        rejectUnauthorized: true
+      }
+    : undefined,
 
     waitForConnections: true,
     connectionLimit: 10,

@@ -1,0 +1,38 @@
+require('dotenv').config();
+
+var express = require('express');
+var mysql = require('mysql2');
+var bodyParser = require('body-parser');
+
+var calculateAttendance = require('./attendance');
+
+var app = express();
+
+var urlencodedParser = bodyParser.urlencoded({
+    extended: true
+});
+
+const PORT = Number(process.env.PORT || 9000);
+
+var con = mysql.createPool({
+    host: process.env.MYSQLHOST || '127.0.0.1',
+    port: Number(process.env.MYSQLPORT || 3306),
+    user: process.env.MYSQLUSER || 'root',
+    password: process.env.MYSQLPASSWORD,
+    database: process.env.MYSQLDATABASE || 'AttendanceDB',
+    waitForConnections: true,
+    connectionLimit: 10
+});
+
+con.query('SELECT 1', function(err) {
+    if (err) {
+        console.error('MySQL connection failed:', err.code);
+        process.exit(1);
+    }
+
+    console.log('Connected to MySQL');
+
+    app.listen(PORT, '0.0.0.0', function() {
+        console.log(`Server running on port ${PORT}`);
+    });
+});

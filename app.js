@@ -4,6 +4,10 @@ var express = require('express');
 var mysql = require('mysql2');
 var bodyParser = require('body-parser');
 
+// NEW: Import required modules
+const fs = require('fs');
+const path = require('path');
+
 var calculateAttendance = require('./attendance');
 
 var app = express();
@@ -22,11 +26,11 @@ var con = mysql.createPool({
     database: process.env.MYSQLDATABASE || 'AttendanceDB',
 
     ssl: process.env.RAILWAY_ENVIRONMENT
-    ? {
-        ca: fs.readFileSync(path.join(__dirname, 'ca.pem')),
-        rejectUnauthorized: true
-      }
-    : undefined,
+        ? {
+            ca: fs.readFileSync(path.join(__dirname, 'ca.pem')),
+            rejectUnauthorized: true
+          }
+        : undefined,
 
     waitForConnections: true,
     connectionLimit: 10,
@@ -35,7 +39,7 @@ var con = mysql.createPool({
 
 con.query('SELECT 1', function(err) {
     if (err) {
-        console.error('MySQL connection failed:', err.code);
+        console.error('MySQL connection failed:', err.message);
         process.exit(1);
     }
 
